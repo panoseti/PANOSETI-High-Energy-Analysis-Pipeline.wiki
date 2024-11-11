@@ -70,9 +70,10 @@ TELESCOPE -107.18E2 6.95E2 1E2 0.25E2
 ```
 Here the telescopes are all placed at the same elevation: 1 meter above the observation level, 1239m a.s.l.
 
-## Executing CORSIKA
+The atmospheric model being used, `ATMOSPHERE 61 T`, is the VERITAS winter atmosphere, available [here](https://github.com/VERITAS-Observatory/VTS-SimPipe/blob/main/config/ATMOSPHERE/atmprof61.dat). Place this in the CORSIKA run directory, i.e. `/path/to/corsika/install/run`
 
-If you put the example steering file, `example.inp`, in the corsika run directory, then you can execute CORSIKA with just
+## Executing CORSIKA
+If you put the example steering file, `example.inp`, in the CORSIKA run directory, then you can execute CORSIKA with just
 ```
 ./corsika77410Linux_QGSII_urqmd <example.inp
 ```

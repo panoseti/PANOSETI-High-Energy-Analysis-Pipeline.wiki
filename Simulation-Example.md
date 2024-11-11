@@ -1,4 +1,4 @@
-# Running CORSIKA
+# Running the pipeline
 Here I will walk through some simple examples of the full simulation/analysis pipeline for a PANOSETI telescope. First we will start with the simple case of running a single instance of CORSIKA locally on your machine. Given PANOSETI's high energy threshold (~10s of TeV), high performance computing is a necessity to build up a sufficient data set. See more efficient ways of running CORSIKA on mulitple cores [here](#Running-CORSIKA-on-multiple-cores) or submitting jobs to a cluster [here](#Running-CORSIKA-on-a-cluster-with-a-job-scheduler (e.g. SLURM)).
 
 ## Steering File
@@ -89,5 +89,5 @@ If you try to run the same command again, CORSIKA will complain that it doesn't 
 
 ## panodisplay
 
-# Running CORSIKA on multiple cores
-# Running CORSIKA on a cluster with a job scheduler (e.g. SLURM)
+# Running the pipeline on multiple cores
+# Running the pipeline on a cluster with a job scheduler (e.g. SLURM)

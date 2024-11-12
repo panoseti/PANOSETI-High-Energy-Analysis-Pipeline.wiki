@@ -81,8 +81,7 @@ or to send stdout to a logfile,
 ```
 ./corsika77410Linux_QGSII_urqmd <example.inp > logfile.log
 ```
-On my machine this takes ~90 minutes to complete. Your CORSIKA command will look different if you have installed a different version or are using different hadronic interaction models.
-When it finishes, CORISKA will create `example.telescope` in the same directory. This file has the Cherenkov photon information and is fed into corsikaIOreader.
+On my machine this takes ~90 minutes to complete. Your CORSIKA command will look different if you have installed a different version or are using different hadronic interaction models. When it finishes, CORISKA will create `example.telescope` in the same directory. This file has the Cherenkov photon information that is fed into corsikaIOreader.
 
 If you try to run the same command again, CORSIKA will complain that it doesn't have write access to `example.telescope`. You will have to either remove `example.telescope` or change the `TELFIL` field in the steering file.
 
@@ -230,7 +229,7 @@ controller = [
 ```
 A controller like this one is far easier to generate hundreds or even thousands of steering files. This particular controller will make 10 steering files, each simulating a single shower. When CORSIKA finishes, we can run several instances of corsikaIOreader on different cores to create 10 root files, and then combine the root files into a single data file with something like `hadd -f my.root *.root`
 
-The steering files are generated at the bottom of the notebook when `genRuns(1, controller)` is called. The steering files are named `batch1.inp, batch2.inp, ...` by default. Calling `genRuns(10, controller)`, for example, will start the input file indexing at 10 instead of 1.
+The steering files are generated at the bottom of the notebook when `genRuns(1, controller)` is called. The steering files are named `batch1.inp, batch2.inp, ...` by default. Calling `genRuns(10, controller)`, for example, will start the input file indexing at 10 instead of 1. The .telescope data file created by CORSIKA is also automatically incremented by this function, assuming your template file is still named like `TELFIL ./DATbatch0.telescope`.
 
 ## Executing multiple instances of CORSIKA and corsikaIOreader
 Multiple instances of CORSIKA can be run just by executing the command multiple times

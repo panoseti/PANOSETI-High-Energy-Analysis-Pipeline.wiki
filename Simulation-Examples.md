@@ -154,7 +154,7 @@ The boolean parameter indicates whether or not you want reconstructed values inc
 CORSIKA unfortunately cannot run in parallel with the IACT option enabled, but we can simulate many showers simultaneously in pseudo-parallel with some clever scripting. We will run multiple instances of the CORSIKA-corsikaIOreader pipeline on multiple cores, then combine the .root files after.
 
 ## corsikaBatchGenerator.ipynb
-Running multiple instances of CORSIKA means we will need to create multiple steering files. At the very least, this will include changing the `SEED` fields in the steering files. For more than a few instances, this is very tedious. `corsikaBatchGenerator.ipynb` is a python notebook that can quickly facilitate this task.
+Running multiple instances of CORSIKA means we will need to create multiple steering files. At the very least, this will include changing the `SEED` and `TELFIL` fields in the steering files. For more than a few instances, this is very tedious. `corsikaBatchGenerator.ipynb` is a python notebook that can quickly facilitate this task.
 
 The code first starts with a definition of a template steering file very similar to above. The next few code blocks will generate a modified steering file when fed a structure I call a `controller`. The controller is essentially a list of lists with the following format:
 

@@ -94,10 +94,16 @@ corsikaIOreader -cors example.telescope -histo example.root -abs CORSIKA
 This should take less than a minute to run with only 10 showers. It can take 10s of minutes or even an hour for thousands of showers.
 
 ## panodisplay
-Navigate to the simulation-tools/ directory and open ROOT. Then load in the panodisplay.C macro and read in the corsikaIOreader root file.
+Navigate to the simulation-tools/ directory and open ROOT.  
 ```
 root -l
+```
+Then load in the panodisplay.C macro
+```
 .L panodisplay.C
+```
+and read in the corsikaIOreader root file.
+```
 readFile("example.root")
 ```
 To view an event,

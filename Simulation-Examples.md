@@ -82,7 +82,7 @@ or to send stdout to a logfile,
 ./corsika77410Linux_QGSII_urqmd <example.inp > logfile.log
 ```
 On my machine this takes ~90 minutes to complete. Your CORSIKA command will look different if you have installed a different version or are using different hadronic interaction models.
-When it finishes, CORISKA will create example.telescope in the same directory. This file has the Cherenkov photon information and is fed into corsikaIOreader.
+When it finishes, CORISKA will create `example.telescope` in the same directory. This file has the Cherenkov photon information and is fed into corsikaIOreader.
 
 If you try to run the same command again, CORSIKA will complain that it doesn't have write access to `example.telescope`. You will have to either remove `example.telescope` or change the `TELFIL` field in the steering file.
 

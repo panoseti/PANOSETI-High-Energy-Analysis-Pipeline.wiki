@@ -68,7 +68,7 @@ TELESCOPE 53.59E2 73.52E2 1E2 0.25E2
 TELESCOPE 53.59E2 -80.48E2 1E2 0.25E2
 TELESCOPE -107.18E2 6.95E2 1E2 0.25E2
 ```
-Here the telescopes are all placed at the same elevation: 1 meter above the observation level, 1239m a.s.l.
+For the sake of simplicity, here the telescopes are all placed at the same elevation: 1 meter above the observation level, 1239m a.s.l. Be mindful that Cherenkov photons that are generated below `OBSLEV` are deleted and the data is only kept for telescopes at the lowest observation level. So don't make telescopes with a negative z-coordinate, and never include more than one instance of `OBSLEV`.
 
 The atmospheric model being used, `ATMOSPHERE 61 T`, is the VERITAS winter atmosphere, available [here](https://github.com/VERITAS-Observatory/VTS-SimPipe/blob/main/config/ATMOSPHERE/atmprof61.dat). Place this in the CORSIKA run directory, i.e. `/path/to/corsika/install/run`
 

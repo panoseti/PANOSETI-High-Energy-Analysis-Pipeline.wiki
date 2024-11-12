@@ -111,7 +111,7 @@ In this example root file, there should be 10 events. Type
 panodisplay(8)
 ```
 to look at event 8. Two windows should open that look like this:
-![example](https://github.com/nkorzoun/PANOSETI-High-Energy-Analysis-Pipeline/tree/main/simulation-tools/example/example.png)
+![example](https://github.com/nkorzoun/PANOSETI-High-Energy-Analysis-Pipeline/blob/2ed99530a7b25ff560b7f80f253ea33cf0ef4085/simulation-tools/example/example.png)
 
 In one window is the image as seen by each telescope in the camera plane. In the other window is a map of the event in the ground plane. The telescope position are marked by a black circle and are labeled T1, T2, T3. The origin (0,0) corresponds roughly to the centroid of the triangle configuration with North = (+y) and East = (+x), differing from the CORSIKA definition of the coordinate system. A good explanation of coordinate systems can be found [here](https://github.com/groptics/GrOptics/blob/8fccd40fb8141f420c7e395626a623fd3baf7555/README/UsersGuideGrOptics.pdf), and a diagram of the CORSIKA coordinates can be found in the [CORSIKA userguide](https://www.iap.kit.edu/corsika/downloads/CORSIKA_GUIDE7.7550.pdf#page=132). In the camera images, if Hillas parameterization is successful, it is represented by a black ellipse. In the event map, the simulated core position is marked by a red 'x', and if core reconstruction is successful, it is marked by a blue '+'. The ROOT terminal will also print some basic information about the event. First are some image moments and Hillas parameters for each telescope, and then are some parameters of the simulated shower. The shower information can also be obtained with
 

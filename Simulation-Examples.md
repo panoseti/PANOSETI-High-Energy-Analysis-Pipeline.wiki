@@ -59,7 +59,7 @@ HOST gamma22
 
 Other options you may want to change according to personal preference are `TELFIL` and `DIRECT` which, respectively, tells CORSIKA what you would like to name your data file and where the data output should be directed to. For now I will assume that those two are unchanged from above.
 
-Be mindful that `NSHOW`,`ERANGE`,`CSCAT`,and `CERSIZE` are the parameters that are going to most strongly affect how long it takes to run a simulation. [It is recommended](https://arxiv.org/pdf/0808.2253) to keep `CERSIZE`,the photon bunch size, low (between 5 and 10).
+Be mindful that `NSHOW`,`ERANGE`,`CSCAT`,and `CERSIZE` are the parameters that are going to most strongly affect how long it takes to run a simulation. [It is recommended](https://arxiv.org/pdf/0808.2253) to keep `CERSIZE`, the photon bunch size, low (between 5 and 10).
 
 This example will use the triangle configuration at Lick Observatory:
 ```

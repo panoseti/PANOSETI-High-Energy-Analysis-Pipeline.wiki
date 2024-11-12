@@ -268,7 +268,7 @@ parallel --verbose --jobs 16 --joblog joblog.txt ./corsika.sh {} {/.} ::: $THISD
 ```
 This will try to queue up all of the CORSIKA steering files you generated (as many as you want!) and split them on 16 different cores. You will want to adjust the `--jobs` flag depending on how many cores you want to be used up on your machine. They are not necessarily queued up in numeric order (a quirk of GNU parallel), which you can verify by looking at `joblog.txt` when the jobs complete. I usually just monitor their progress by keeping a terminal open with `top`, or even better, `htop`.
 
-In the end you will have many root files which is inconvenient for the purposes of running `panodisplay.C` (but great for executing the `paramCSV` function in parallel, see the next section. To combine the root files, simply type something like this
+In the end you will have many root files which is inconvenient for the purposes of running `panodisplay.C` (but great for executing the `paramCSV` function in parallel, see the next section). To combine the root files, simply type something like this
 ```
 hadd -f _merged.root *.root
 ```

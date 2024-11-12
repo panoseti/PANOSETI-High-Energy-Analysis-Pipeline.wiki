@@ -87,8 +87,22 @@ When it finishes, CORISKA will create example.telescope in the same directory. T
 If you try to run the same command again, CORSIKA will complain that it doesn't have write access to `example.telescope`. You will have to either remove `example.telescope` or change the `TELFIL` field in the steering file.
 
 ## corsikaIOreader
+Move `example.telescope` into the directory where corsikaIOreader is installed. Execute corsikaIOreader with
+```
+corsikaIOreader -cors example.telescope -histo example.root -abs CORSIKA
+```
+This should take less than a minute to run with only 10 showers. It can take 10s of minutes or even an hour for thousands of showers.
 
 ## panodisplay
+Navigate to the simulation-tools/ directory and open ROOT. Then load in the panodisplay.C macro and read in the corsikaIOreader root file.
+```
+root -l
+.L panodisplay.C
+readFile("example.root")
+```
+To view an event,
 
 # Running the pipeline on multiple cores
+CORSIKA unfortunately cannot run in parallel with the IACT option enabled, but we can simulate many showers simultaneously in pseudo-parallel with some clever scripting. We will run multiple instances of the CORSIKA-corsikaIOreader pipeline on multiple cores, then combine the .root files after.
+
 # Running the pipeline on a cluster with a job scheduler (e.g. SLURM)

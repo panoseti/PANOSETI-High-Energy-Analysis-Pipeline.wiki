@@ -174,7 +174,7 @@ controller = [
 ```
 In the first file, `PRMPAR` will be set to 1 (gamma) and in the second file, `PRMPAR` will be set to 13 (proton). The number of values provided in the list `['1','13']` already tells the generator how many files are going to be made. Also note that everything is surrounded by single quotes, as everything in the lists must be a string.
 
-The `SEED` field takes multiple arguments, so a controller changing the seeds will look more complicated to reflect the need to change each of values of each argument for each steering file we generate.
+The `SEED` field takes multiple arguments, so a controller changing the seeds will look more complicated to reflect the need to change each of the values of each argument for each steering file we generate.
 
 ```
 controller = [

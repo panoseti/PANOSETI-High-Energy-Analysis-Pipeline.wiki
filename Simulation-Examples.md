@@ -2,7 +2,7 @@
 Here we will walk through some simple examples of the full simulation/analysis pipeline for a small PANOSETI array. First we will start with the simple case of running a single instance of CORSIKA locally on your machine. Given PANOSETI's high energy threshold (~10s of TeV), high performance computing is a necessity to build up a sufficient data set. See more efficient ways of running CORSIKA on mulitple cores [here](#Running-the-pipeline-on-multiple-cores) or submitting jobs to a cluster [here](#Running-the-pipeline-on-a-cluster-with-a-job-scheduler-eg-with-SLURM)).
 
 ## Steering File
-If CORSIKA has already been installed and compiled, you just need to provide it a steering file to start running it. An example can be found in [simulation-tools/examples/example.inp](https://github.com/panoseti/PANOSETI-High-Energy-Analysis-Pipeline/tree/main/simulation-tools/examples/example.inp). It should look something like this:
+If CORSIKA has already been installed and compiled, you just need to provide it a steering file to start running it. An example can be found in [simulation-tools/example/example.inp](https://github.com/panoseti/PANOSETI-High-Energy-Analysis-Pipeline/tree/main/simulation-tools/examples/example.inp). It should look something like this:
 ```
 RUNNR 1
 EVTNR 1

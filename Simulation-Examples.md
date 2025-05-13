@@ -2,7 +2,7 @@
 Here we will walk through some simple examples of the full simulation/analysis pipeline for a small PANOSETI array. First we will start with the simple case of running a single instance of CORSIKA locally on your machine. Given PANOSETI's high energy threshold (~10s of TeV), high performance computing is a necessity to build up a sufficient data set. See more efficient ways of running CORSIKA on mulitple cores [here](#Running-the-pipeline-on-multiple-cores) or submitting jobs to a cluster [here](#Running-the-pipeline-on-a-cluster-with-a-job-scheduler-eg-with-SLURM)).
 
 ## Steering File
-If CORSIKA has already been installed and compiled, you just need to provide it a steering file to start running it. An example can be found in [simulation-tools/examples/example.inp](https://github.com/nkorzoun/PANOSETI-High-Energy-Analysis-Pipeline/tree/main/simulation-tools/examples/example.inp). It should look something like this:
+If CORSIKA has already been installed and compiled, you just need to provide it a steering file to start running it. An example can be found in [simulation-tools/examples/example.inp](https://github.com/panoseti/PANOSETI-High-Energy-Analysis-Pipeline/tree/main/simulation-tools/examples/example.inp). It should look something like this:
 ```
 RUNNR 1
 EVTNR 1
@@ -49,7 +49,7 @@ TELESCOPE 53.59E2 -80.48E2 1E2 0.25E2
 TELESCOPE -107.18E2 6.95E2 1E2 0.25E2
 EXIT
 ```
-Descriptions of all these parameters can be found in the [CORSIKA userguide](https://www.iap.kit.edu/corsika/downloads/CORSIKA_GUIDE7.7550.pdf).
+Descriptions of all these parameters can be found in the [CORSIKA userguide](https://www.iap.kit.edu/corsika/70.php).
 
 For now, you might want to change the `USER` and `HOST` fields to refer to yourself and your machine. For example,
 ```
@@ -110,9 +110,9 @@ In this example root file, there should be 10 events. Type
 panodisplay(8)
 ```
 to look at event 8. Two windows should open that look like this:
-![example](https://github.com/nkorzoun/PANOSETI-High-Energy-Analysis-Pipeline/blob/2ed99530a7b25ff560b7f80f253ea33cf0ef4085/simulation-tools/example/example.png)
+![example](https://github.com/panoseti/PANOSETI-High-Energy-Analysis-Pipeline/blob/2ed99530a7b25ff560b7f80f253ea33cf0ef4085/simulation-tools/example/example.png)
 
-In one window is the image as seen by each telescope in the camera plane. In the other window is a map of the event in the ground plane. The telescope position are marked by a black circle and are labeled T1, T2, T3. The origin (0,0) corresponds roughly to the centroid of the triangle configuration with North = (+y) and East = (+x), differing from the CORSIKA definition of the coordinate system. A good explanation of coordinate systems can be found [here](https://github.com/groptics/GrOptics/blob/8fccd40fb8141f420c7e395626a623fd3baf7555/README/UsersGuideGrOptics.pdf), and a diagram of the CORSIKA coordinates can be found in the [CORSIKA userguide](https://www.iap.kit.edu/corsika/downloads/CORSIKA_GUIDE7.7550.pdf#page=132). In the camera images, if Hillas parameterization is successful, it is represented by a black ellipse. In the event map, the simulated core position is marked by a red 'x', and if core reconstruction is successful, it is marked by a blue '+'. The ROOT terminal will also print some basic information about the event. First are some image moments and Hillas parameters for each telescope, and then are some parameters of the simulated shower. The shower information can also be obtained with
+In one window is the image as seen by each telescope in the camera plane. In the other window is a map of the event in the ground plane. The telescope position are marked by a black circle and are labeled T1, T2, T3. The origin (0,0) corresponds roughly to the centroid of the triangle configuration with North = (+y) and East = (+x), differing from the CORSIKA definition of the coordinate system. A good explanation of coordinate systems can be found [here](https://github.com/groptics/GrOptics/blob/8fccd40fb8141f420c7e395626a623fd3baf7555/README/UsersGuideGrOptics.pdf), and a diagram of the CORSIKA coordinates can be found in the [CORSIKA userguide](https://www.iap.kit.edu/corsika/70.php) on page 132. In the camera images, if Hillas parameterization is successful, it is represented by a black ellipse. In the event map, the simulated core position is marked by a red 'x', and if core reconstruction is successful, it is marked by a blue '+'. The ROOT terminal will also print some basic information about the event. First are some image moments and Hillas parameters for each telescope, and then are some parameters of the simulated shower. The shower information can also be obtained with
 
 ```
 cout<<showerInfo(8)
@@ -242,7 +242,7 @@ Multiple instances of CORSIKA can be run just by executing the command multiple 
 so long as your machine has enough cores to accommodate however many calls. The tailing ampersand send the job to the background so the terminal isn't locked up for the duration of the run. Saves from having to open many terminal windows. Something similar can be done with corsikaIOreader.
 
 ### GNU parallel
-An easier way to facilitate this is with a couple of bash scripts and by utilizing a tool called [GNU parallel](https://www.gnu.org/software/parallel/). Included in the [simulation-tools/](https://github.com/nkorzoun/PANOSETI-High-Energy-Analysis-Pipeline/tree/main/simulation-tools/) folder are two such scripts, `corsika.sh` and `runbatch.sh`. 
+An easier way to facilitate this is with a couple of bash scripts and by utilizing a tool called [GNU parallel](https://www.gnu.org/software/parallel/). Included in the [simulation-tools/](https://github.com/panoseti/PANOSETI-High-Energy-Analysis-Pipeline/tree/main/simulation-tools/) folder are two such scripts, `corsika.sh` and `runbatch.sh`. 
 
 At the top of these scripts, you will need to set some variables to locate various directories. These are your CORSIKA `run/` directory, the directory where corsikaIOreader is installed in, and the directory you would like to place the output files in. For example,
 ```
